@@ -1,0 +1,6 @@
+redis
+pydantic
+requests
+weaviate-client
+python-multipart
+elasticsearch
