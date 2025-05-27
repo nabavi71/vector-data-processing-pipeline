@@ -10,7 +10,6 @@ weaviate_config = WeaviateConfig(
 	port=os.environ.get("WEAVIATE_PORT"),
 	api_key=os.environ.get("WEAVIATE_API_KEY"))
 
-
 collection_name = "MobinChunked"
 start_date = "2010-01-01"
 

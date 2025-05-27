@@ -23,6 +23,7 @@ class MainHandler:
 			target_date = start_date
 			collection.create_collection(collection_name=collection_name)
 
+
 		elastic_documents = elastic_query.get_records(target_date=target_date)
 
 		weaviate_connect.insert_data(

@@ -12,5 +12,4 @@ redis_cache_config = RedisConfig(
 	port=os.environ.get("REDIS_CACHE_PORT"),
 	name=os.environ.get("REDIS_CACHE_DB"))
 
-
 redis_connect.connect(redis_config=redis_cache_config)

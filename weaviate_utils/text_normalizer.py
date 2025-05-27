@@ -43,25 +43,25 @@ class TextNormalizer:
 
         return cleaned_text
 
-
     def to_rfc3339(self, date_str):
         try:
+            if not isinstance(date_str, str) or not date_str.strip():
+                raise ValueError("Input date_str is not a valid non-empty string")
 
-            if isinstance(date_str, str) and "T" in date_str:
+            if "T" in date_str:
                 dt = datetime.fromisoformat(date_str.replace("Z", "+00:00"))
-            elif isinstance(date_str, str) and "-" in date_str and ":" in date_str:
+            elif "-" in date_str and ":" in date_str:
                 dt = datetime.strptime(date_str, "%Y-%m-%d %H:%M:%S")
-            elif isinstance(date_str, str):
-                dt = datetime.strptime(date_str, "%b %d, %Y @ %H:%M:%S.%f")
             else:
-                raise ValueError("Unknown datetime format")
+                dt = datetime.strptime(date_str, "%b %d, %Y @ %H:%M:%S.%f")
 
             if dt.tzinfo is None:
                 dt = dt.replace(tzinfo=timezone.utc)
             else:
                 dt = dt.astimezone(timezone.utc)
-            formated_date = dt.isoformat(timespec='seconds').replace('+00:00', 'Z')
-            return formated_date
+
+            return dt.isoformat(timespec='seconds').replace('+00:00', 'Z')
+
         except Exception as e:
-            print(f"Error parsing date: {e}")
+            print(f"Error parsing date '{date_str}': {e}")
             return None

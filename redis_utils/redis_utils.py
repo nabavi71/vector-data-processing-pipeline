@@ -51,6 +51,8 @@ class RedisUtils:
             self.db.set(key, target_date.isoformat())
         except:
             print(f"Redis Updating Target Date Failed:\n\n{format_exc()}")
+        finally:
+            self.db.save()
 
 
     def delete_date(self, key:str):
