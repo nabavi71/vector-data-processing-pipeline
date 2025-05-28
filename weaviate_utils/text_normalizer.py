@@ -13,12 +13,12 @@ class TextNormalizer:
 
         text = re.sub(r"[\u200c\u200f\u202a-\u202e]", " ", keywords_str)
         text = text.replace("ك", "ک").replace("ي", "ی").replace("ة", "ه")
+        text = re.sub(r"[^\w\s\u0600-\u06FFa-zA-Z0-9.,:/?=_\-@،٫٬‌]", " ", text)
         items = [item.strip() for item in text.split(",")]
 
         clean_items = []
         for item in items:
             item = re.sub(r"\s+", " ", item)
-            text = re.sub(r"[^\w\s\u0600-\u06FFa-zA-Z0-9.,:/?=_\-@،٫٬‌]", " ", text)
             item = item.strip()
             if item:
                 clean_items.append(item)
@@ -34,10 +34,8 @@ class TextNormalizer:
 
         text = text.replace("ك", "ک").replace("ي", "ی").replace("ة", "ه")
         text = re.sub(r"[\u200f\u202a-\u202e]", "", text)
-        # text = re.sub(r"[^\w\s\u0600-\u06FFa-zA-Z0-9،٫٬‌]", " ", text)
         text = re.sub(r"[^\w\s\u0600-\u06FFa-zA-Z0-9.,:/?=_\-@،٫٬‌]", " ", text)
         text = re.sub(r"\s+", " ", text).strip()
-        # text = text.lower()
         text = text.replace("###PARA###", "\n\n")
         cleaned_text = text.replace("###para###", "\n\n")
 
